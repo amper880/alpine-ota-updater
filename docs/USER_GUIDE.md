@@ -132,6 +132,23 @@ lacks it (older MeshCore companions and other firmware families); update it over
 - **ESP32 (WiFi):** the two families use different OTA servers and image formats; the app
   refuses cross-family uploads. Switch once over USB.
 
+## My devices (presets)
+
+If you update the same nodes again and again, save them as presets in the **My devices** box
+above the steps:
+
+1. Choose the device type, the firmware source and the role as usual (steps 1–2).
+2. Press **Save current**, give it a name (for example `Tarcsa2`) and press **Save**.
+
+Next time, tap the preset. The app selects the three settings, looks up the newest stable
+firmware of that source for the board, downloads it if it is not in the library yet, and starts
+the Bluetooth scan. Put the node into update mode, pick it from the list and start the update.
+For ESP32 nodes the app stops at the WiFi guide, because the phone has to join the node's WiFi
+first.
+
+Presets are stored in the app on this device only. **Edit** shows a delete button for each.
+A preset whose device type or source the app no longer knows is shown greyed out.
+
 ## App updates
 
 At start-up the app checks GitHub for a newer release. If there is one, a banner offers

@@ -11,6 +11,7 @@ import { renderHeader } from './ui/header.ts';
 import { renderSteps } from './ui/steps/index.ts';
 import { renderAside } from './ui/aside.ts';
 import { renderLibrary } from './ui/library.ts';
+import { renderPresets } from './ui/presets.ts';
 
 function applyTheme(theme: Theme): void {
   const root = document.documentElement;
@@ -81,6 +82,7 @@ function start(): void {
   const app = document.getElementById('app')!;
   const header = h('header', { class: 'topbar' });
   const updateBanner = h('div', { class: 'update-banner', role: 'status', hidden: true });
+  const presets = h('section', { class: 'presets', 'aria-labelledby': 'presets-title' });
   const steps = h('div', { class: 'trail' });
   const aside = h('aside', { class: 'side', 'aria-label': t('summary.title') });
   const footer = h('footer', { class: 'footer' });
@@ -93,6 +95,7 @@ function start(): void {
       'main',
       { class: 'layout' },
       h('div', { class: 'intro' }, h('h1', null, t('intro.title')), h('p', null, t('intro.lead'))),
+      presets,
       steps,
       aside,
     ),
@@ -110,6 +113,7 @@ function start(): void {
   );
 
   renderHeader(header);
+  renderPresets(presets);
   renderSteps(steps);
   renderAside(aside);
   renderLibrary(dialog);

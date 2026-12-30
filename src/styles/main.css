@@ -1495,3 +1495,137 @@ select {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ------------------------------------------------------------------ presets */
+
+.presets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow);
+}
+.presets-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.presets-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-2);
+  font-weight: 700;
+}
+.presets-title .icon {
+  color: var(--glow);
+}
+.presets-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.preset-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.preset-list li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.preset {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 12px;
+  text-align: left;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.preset:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.preset:disabled {
+  cursor: default;
+}
+.preset.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.preset.is-broken {
+  opacity: 0.6;
+}
+.preset-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+}
+.preset-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.preset-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.preset-sub {
+  font-size: var(--fs-0);
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.preset-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.preset-form-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.preset-input {
+  flex: 1 1 200px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+}
+.preset-input:focus {
+  background: var(--surface);
+}
+@media (min-width: 1024px) {
+  .presets {
+    grid-column: 1 / -1;
+  }
+}

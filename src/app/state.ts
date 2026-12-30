@@ -10,6 +10,7 @@ import { DownloadError, downloadFirmware } from '../lib/cache/download.ts';
 import { clearFirmware, deleteFirmware, listFirmware, requestPersistence, type CachedFirmwareMeta } from '../lib/cache/db.ts';
 import { loadPref, savePref } from '../lib/util/storage.ts';
 import { createStore } from './store.ts';
+import { sanitizePresets, type Preset } from '../lib/presets/presets.ts';
 
 export const BOARDS = boardsJson.boards as Board[];
 export const SOURCES = sourcesJson.sources as SourceConfig[];
@@ -110,6 +111,18 @@ export interface AppState {
   localFile: { status: 'idle' | 'checking'; error?: ErrorInfo };
   /** MeshCore → ZephCore settings migration (migration.ts); off until ticked, not persisted. */
   migration: MigrationState;
+  /** Saved device type + source + role combinations (presets.ts). */
+  presets: Preset[];
+  /** A preset being applied: list → newest firmware → download → scan. */
+  presetRun?: PresetRun;
+  /** Preset bar: the save form is open / delete buttons are shown. */
+  presetUi: { saving: boolean; editing: boolean };
+}
+
+export interface PresetRun {
+  id: string;
+  status: 'loading' | 'downloading' | 'done' | 'error';
+  error?: ErrorInfo;
 }
 
 export interface MigrationState {
@@ -139,6 +152,9 @@ export const store = createStore<AppState>({
   appUpdate: undefined,
   localFile: { status: 'idle' },
   migration: { enabled: false, status: 'idle' },
+  presets: sanitizePresets(loadPref<unknown>('presets', [])),
+  presetRun: undefined,
+  presetUi: { saving: false, editing: false },
 });
 
 export const boardById = (id?: string): Board | undefined => BOARDS.find((b) => b.id === id);

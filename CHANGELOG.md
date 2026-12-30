@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **My devices (presets):** save the device type, firmware source and role of a node under a
+  name (for example "Tarcsa2 – T114, ZephCore, repeater"). One tap on it later selects all
+  three, takes the newest stable firmware (downloading it if it is not in the library yet) and
+  starts the Bluetooth scan; for ESP32 nodes it stops at the WiFi guide. Presets are kept on
+  the device; edit mode deletes them.
+
 ### Fixed
 
 - WiFi update on Android: the node was not found ("No node answers", "Request canceled")

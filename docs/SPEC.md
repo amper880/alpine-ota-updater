@@ -159,6 +159,16 @@ The UI is a single page with these steps as stacked cards (mobile) or a two-colu
   image 0xE9 or MCUboot; merged images — partition table magic 0xAA50 at 0x8000 — refused).
   Stored in the library with source id `local`.
 
+### 5.2a Presets (FR-2a)
+
+- FR-2a.1 The user can save the current device type + source + role under a name ("My devices").
+  Stored per device in local storage (`alpine-ota:presets`); custom files cannot be saved.
+- FR-2a.2 Applying a preset sets the three values, loads the release list, takes the newest
+  stable firmware (download if not cached) and starts the BLE scan; ESP32 stops at the WiFi
+  guide (`src/app/presets.ts`).
+- FR-2a.3 Presets that refer to an unknown board/source or an unpublished role are shown
+  disabled; they can be deleted in edit mode.
+
 ### 5.3 Firmware list & download (FR-3)
 
 - FR-3.1 Lists **stable** releases only (`prerelease == false`, not draft), newest first,
